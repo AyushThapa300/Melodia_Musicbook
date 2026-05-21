@@ -1,0 +1,24 @@
+.visualizer-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 32px;
+}
+
+.vis-bar {
+  width: 3px;
+  height: 4px;
+  background: rgba(232, 255, 71, 0.2);
+  border-radius: 2px;
+  transition: height 0.2s;
+}
+
+.vis-bar.playing {
+  animation: visBar 0.8s ease-in-out infinite alternate;
+  background: rgba(232, 255, 71, 0.8);
+}
+
+@keyframes visBar {
+  from { height: 4px; }
+  to { height: 28px; }
+}

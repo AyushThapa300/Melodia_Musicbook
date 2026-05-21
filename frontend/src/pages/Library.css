@@ -1,0 +1,133 @@
+.library h1 { font-size: 32px; font-weight: 800; margin-bottom: 4px; }
+.library h1 + p { color: var(--text-muted); font-size: 14px; }
+
+.library-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px; gap: 24px;
+}
+
+.search-input {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 24px; padding: 10px 20px; color: var(--text-primary);
+  font-size: 14px; width: 260px; outline: none; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--border-accent); }
+.search-input::placeholder { color: var(--text-muted); }
+
+/* Shared grid — MUST match between header and rows */
+.song-list-header,
+.song-row {
+  display: grid;
+  grid-template-columns: 40px 2fr 1fr 1fr 60px 72px;
+  align-items: center;
+  padding: 0 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.song-list-header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--text-muted);
+  font-weight: 600; margin-bottom: 4px;
+}
+
+.song-row {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s;
+  cursor: default;
+}
+.song-row:hover { background: var(--bg-card); }
+.song-row.active { background: var(--accent-dim); }
+
+.song-index {
+  color: var(--text-muted); font-size: 13px; text-align: center;
+}
+.playing-icon { color: var(--accent); font-size: 12px; }
+
+.song-title-cell {
+  display: flex; align-items: center; gap: 10px;
+  min-width: 0; cursor: pointer; overflow: hidden;
+}
+.song-title-cell:hover .song-name { color: var(--accent); }
+
+.song-cover-sm {
+  width: 38px; height: 38px; border-radius: 6px;
+  background: var(--bg-elevated); display: flex; align-items: center;
+  justify-content: center; font-size: 15px; overflow: hidden;
+  flex-shrink: 0; color: var(--text-muted); position: relative;
+}
+.song-cover-sm img { width: 100%; height: 100%; object-fit: cover; }
+
+.cover-play-overlay {
+  position: absolute; inset: 0; background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: white; opacity: 0; transition: opacity 0.15s;
+  border-radius: 6px;
+}
+.song-title-cell:hover .cover-play-overlay { opacity: 1; }
+
+.song-title-info {
+  min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow: hidden;
+}
+.song-name {
+  font-size: 14px; font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color 0.15s;
+}
+.now-playing-tag {
+  font-size: 10px; color: var(--accent); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+
+.song-col {
+  font-size: 13px; color: var(--text-secondary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding-right: 8px;
+}
+.song-dur { font-size: 13px; color: var(--text-muted); }
+
+.song-actions {
+  display: flex; align-items: center; gap: 4px;
+  opacity: 0; transition: opacity 0.15s;
+}
+.song-row:hover .song-actions { opacity: 1; }
+
+.action-btn {
+  width: 28px; height: 28px; border-radius: 6px;
+  color: var(--text-secondary); font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.action-btn:hover { background: var(--bg-elevated); color: var(--accent); }
+
+.add-wrap { position: relative; }
+.pl-dropdown {
+  position: absolute; right: 0; bottom: 100%;
+  background: var(--bg-elevated); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 6px;
+  min-width: 160px; z-index: 100; box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.pl-dropdown button {
+  display: block; width: 100%; padding: 8px 12px; text-align: left;
+  font-size: 13px; color: var(--text-secondary); border-radius: 4px; transition: all 0.15s;
+}
+.pl-dropdown button:hover { background: var(--accent-dim); color: var(--accent); }
+.dropdown-empty { padding: 8px 12px; font-size: 13px; color: var(--text-muted); }
+
+.loading-state {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; padding: 80px 0; color: var(--text-muted); font-size: 14px;
+}
+.loading-spinner {
+  width: 20px; height: 20px; border: 2px solid var(--border);
+  border-top-color: var(--accent); border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.empty-state { text-align: center; padding: 80px 0; color: var(--text-muted); }
+.empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.3; }
